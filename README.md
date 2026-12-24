@@ -6,10 +6,11 @@ and deliverables.
 
 ## Setup
 
+On a new machine (macOS or Debian/Ubuntu), one line installs everything, including `uv` and
+Claude Code, into `~/music-mastering-agent`:
+
 ```
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv sync
-uv run pytest
+curl -fsSL https://raw.githubusercontent.com/DanielMS93/music-mastering-agent/main/bootstrap.sh | bash
 ```
 
 Then open Claude Code in this folder and run `/master path/to/mix.wav`.

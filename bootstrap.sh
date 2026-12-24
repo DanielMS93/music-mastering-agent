@@ -2,6 +2,7 @@
 # Set up the music mastering agent on a new machine (macOS or Debian/Ubuntu).
 # Safe to re-run: it skips anything already installed and updates an existing clone.
 #
+#   curl -fsSL https://raw.githubusercontent.com/DanielMS93/music-mastering-agent/main/bootstrap.sh | bash
 #   bash bootstrap.sh [install-dir]        default: ~/music-mastering-agent
 set -euo pipefail
 
@@ -32,13 +33,8 @@ install_pkgs() {
   fi
 }
 
-install_pkgs git curl gh
+install_pkgs git curl
 install_pkgs ffmpeg || echo "ffmpeg not installed (optional: MP3 preview and M4A decoding)"
-
-if ! gh auth status >/dev/null 2>&1; then
-  say "Sign in to GitHub (the repo is private)"
-  gh auth login </dev/tty
-fi
 
 if ! have uv; then
   say "Installing uv"
@@ -55,9 +51,7 @@ if [ -d "$DIR/.git" ]; then
   git -C "$DIR" pull --ff-only
 else
   say "Cloning into $DIR"
-  # HTTPS with the gh login, so it works whatever SSH keys this machine has
-  git -c credential.helper='!gh auth git-credential' clone "https://github.com/$REPO.git" "$DIR"
-  git -C "$DIR" config --local credential.helper '!gh auth git-credential'
+  git clone "https://github.com/$REPO.git" "$DIR"
 fi
 
 cd "$DIR"
