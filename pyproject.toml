@@ -1,0 +1,29 @@
+[project]
+name = "mastering"
+version = "0.1.0"
+description = "Agent-driven music mastering toolkit: analysis, processing chain, QC, deliverables"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "soundfile",
+    "soxr",
+    "matplotlib",
+    "pedalboard",
+]
+
+[project.optional-dependencies]
+baseline = ["matchering"]
+
+[dependency-groups]
+dev = ["pytest", "pyloudnorm"]
+
+[project.scripts]
+mst = "mastering.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

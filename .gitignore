@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+sessions/*
+!sessions/.gitkeep
+.pytest_cache/
