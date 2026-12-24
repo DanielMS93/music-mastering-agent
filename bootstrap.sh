@@ -52,10 +52,12 @@ fi
 
 if [ -d "$DIR/.git" ]; then
   say "Updating $DIR"
-  git -C "$DIR" -c credential.helper='!gh auth git-credential' pull --ff-only
+  git -C "$DIR" pull --ff-only
 else
   say "Cloning into $DIR"
-  gh repo clone "$REPO" "$DIR"
+  # HTTPS with the gh login, so it works whatever SSH keys this machine has
+  git -c credential.helper='!gh auth git-credential' clone "https://github.com/$REPO.git" "$DIR"
+  git -C "$DIR" config --local credential.helper '!gh auth git-credential'
 fi
 
 cd "$DIR"
